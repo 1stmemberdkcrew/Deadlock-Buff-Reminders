@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+    <div class="container">
+        <div class="main-panel">
+            <header>
+                <h1>Game Timer</h1>
+                <div class="voice-status" id="voice-status" title="Voice Control Status">
+                    <span class="mic-icon">🎙️</span>
+                    <span class="status-text">Listening...</span>
+                </div>
+            </header>
+
+            <div class="timer-wrapper">
+                <div class="timer-container">
+                    <svg class="progress-ring" width="260" height="260">
+                        <circle class="progress-ring__background" stroke-width="8" fill="transparent" r="120" cx="130"
+                            cy="130" />
+                        <circle class="progress-ring__circle" stroke-width="8" fill="transparent" r="120" cx="130"
+                            cy="130" />
+                    </svg>
+                    <div id="timer-display">00:00</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="start-btn" class="btn-primary">Start</button>
+                <button id="stop-btn" class="btn-danger">Pause</button>
+                <button id="reset-btn" class="btn-secondary">Reset</button>
+            </div>
+
+            <div class="settings">
+                <div class="setting-item">
+                    <label class="switch" for="voice-enabled">
+                        <input type="checkbox" id="voice-enabled" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <label for="voice-enabled" class="setting-label">Audio Alerts</label>
+                </div>
+                <div class="setting-item">
+                    <label class="switch" for="voice-control-enabled">
+                        <input type="checkbox" id="voice-control-enabled">
+                        <span class="slider round"></span>
+                    </label>
+                    <label for="voice-control-enabled" class="setting-label">Voice Control</label>
+                </div>
+
+                <div class="hotkeys-info">
+                    <p>Voice Commands: "Start", "Pause", "Reset"</p>
+                    <p>Hotkeys: <b>Space</b> (Toggle), <b>R</b> (Reset)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="side-panel">
+            <div
+                style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                <h2 style="margin: 0; border: none; padding: 0;">Upcoming Events</h2>
+                <button id="popout-btn" class="popout-btn" title="Open in separate window">Popout ↗</button>
+            </div>
+            <ul id="events-list">
+                <!-- Events will be populated here -->
+            </ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
